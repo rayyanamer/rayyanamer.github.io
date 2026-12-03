@@ -7,7 +7,7 @@
 <title>Connect | Rayyan Amer (@rynx86)</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;family=Silkscreen:wght@400;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
 <style>
 :root {
   --bg:#0b0c0e; --bg-surface:#14171d; --bg-surface-hover:#1b1f28;
@@ -17,6 +17,7 @@
   --accent-secondary:#FF9F68; --accent-secondary-muted:rgba(255,159,104,.12);
   --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,'Fira Code',monospace;
   --font-heading:'Space Mono',var(--font-mono);
+  --font-mc:'Silkscreen','JetBrains Mono',monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
@@ -56,6 +57,180 @@ section{margin-bottom:3.5rem}
 .title-sym{font-size:.8rem}
 .intro-note{color:var(--text-main);font-size:.925rem;line-height:1.8;margin-bottom:1.75rem;max-width:720px}
 
+/* Minecraft Server List Slot — 1:1 matching reference entry */
+.mc-server-wrapper{
+  display:flex;flex-direction:column;gap:.75rem;
+}
+.mc-server-slot{
+  position:relative;
+  display:grid;
+  grid-template-columns:64px minmax(0,1fr) auto;
+  align-items:center;
+  gap:.85rem;
+  width:100%;
+  min-height:76px;
+  padding:5px 10px 5px 5px;
+  background:#000000;
+  border:2px solid #ffffff;
+  box-shadow:inset 0 0 0 2px #000000, 0 0 0 2px #000000;
+  font-family:var(--font-mc);
+  user-select:none;
+}
+.mc-server-icon-box{
+  position:relative;
+  width:64px;
+  height:64px;
+  background:#11141a;
+  border:1px solid #1e2430;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.mc-server-icon{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+  display:block;
+}
+.mc-server-body{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:3px;
+  min-width:0;
+  line-height:1.25;
+}
+.mc-server-name{
+  font-size:clamp(.82rem,1.9vw,1.05rem);
+  font-weight:700;
+  color:#ffffff;
+  text-shadow:2px 2px 0 #1f1f1f;
+  letter-spacing:.02em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.mc-motd-line-1,
+.mc-motd-line-2{
+  font-size:clamp(.66rem,1.5vw,.84rem);
+  font-weight:400;
+  text-shadow:2px 2px 0 #181818;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.mc-motd-line-1{
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+  flex-wrap:wrap;
+}
+.mc-gold{color:#ffaa00}
+.mc-yellow{color:#ffff55}
+.mc-green{color:#55ff55}
+.mc-aqua{color:#55ffff}
+.mc-red{color:#ff5555}
+.mc-gray{color:#aaaaaa}
+.mc-white{color:#ffffff}
+.mc-muted-status{color:#a8a8a8}
+
+.mc-server-meta{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:space-between;
+  align-self:stretch;
+  padding-top:2px;
+  padding-bottom:2px;
+  gap:6px;
+  flex-shrink:0;
+}
+.mc-players-ping{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  font-size:clamp(.72rem,1.55vw,.92rem);
+  letter-spacing:.02em;
+}
+.mc-player-count{
+  color:#888888;
+  text-shadow:2px 2px 0 #171717;
+  font-variant-numeric:tabular-nums;
+}
+.mc-player-count.is-online{
+  color:#aaaaaa;
+}
+.mc-ping-bars{
+  display:inline-flex;
+  align-items:flex-end;
+  gap:2px;
+  height:16px;
+  padding-bottom:1px;
+}
+.mc-ping-bar{
+  width:3px;
+  background:#373d47;
+  display:block;
+}
+.mc-ping-bar:nth-child(1){height:5px}
+.mc-ping-bar:nth-child(2){height:8px}
+.mc-ping-bar:nth-child(3){height:11px}
+.mc-ping-bar:nth-child(4){height:14px}
+.mc-ping-bar:nth-child(5){height:17px}
+.mc-ping-bars.signal-good .mc-ping-bar.active{background:#00d900}
+.mc-ping-bars.signal-med .mc-ping-bar.active{background:#ffff55}
+.mc-ping-bars.signal-low .mc-ping-bar.active{background:#ff5555}
+.mc-ping-bars.signal-none .mc-ping-bar{background:#5a2626}
+
+.mc-action-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  flex-wrap:wrap;
+  padding:.55rem .75rem;
+  background:rgba(20,23,29,.78);
+  border:1px solid var(--border);
+  border-radius:7px;
+  font-size:.75rem;
+  color:var(--muted);
+}
+.mc-ip-group{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  flex-wrap:wrap;
+}
+.mc-ip-code{
+  color:var(--accent-primary);
+  font-weight:500;
+}
+.mc-btn-group{
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+}
+.mc-mini-btn{
+  appearance:none;
+  background:var(--bg-surface);
+  color:var(--text-heading);
+  border:1px solid var(--border-accent);
+  border-radius:5px;
+  padding:.25rem .6rem;
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  cursor:pointer;
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease;
+}
+.mc-mini-btn:hover,.mc-mini-btn:focus-visible{
+  background:var(--bg-surface-hover);
+  border-color:var(--accent-primary);
+  color:var(--accent-primary);
+  outline:none;
+}
+
 .contact-list{list-style:none;display:flex;flex-direction:column;gap:.2rem}
 .contact-row{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
@@ -89,6 +264,7 @@ footer{margin-top:auto;padding-top:1.75rem;border-top:1px solid var(--border);fo
 .footer-meta .time-badge,.footer-meta .footer-note{font-size:inherit}
 .time-badge{color:var(--accent-primary);font-weight:500}
 .footer-note{color:var(--subtle)}
+
 @media(max-width:560px){
   body{padding:2rem 1rem}
   .site-nav{gap:.55rem;padding:.7rem .75rem;margin-bottom:2.25rem}
@@ -101,6 +277,8 @@ footer{margin-top:auto;padding-top:1.75rem;border-top:1px solid var(--border);fo
   .contact-row{padding:.9rem .35rem}
   .contact-row-left{gap:.75rem}
   .contact-hint{display:none}
+  .mc-server-slot{grid-template-columns:52px minmax(0,1fr) auto;gap:.6rem;min-height:66px}
+  .mc-server-icon-box{width:52px;height:52px}
 }
 @media(max-width:360px){
   body{padding-inline:.7rem}
@@ -233,6 +411,14 @@ Got a project idea, a question about game dev or hardware, or just want to say s
 </a>
 </li>
 <li>
+<a class="contact-row" href="https://x.com/_rayyanamer" rel="noopener noreferrer" target="_blank">
+<div class="contact-row-left">
+<span class="brand-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+<div class="contact-info"><span class="contact-label">X</span><span class="contact-value">x.com/_rayyanamer</span></div>
+</div>
+</a>
+</li>
+<li>
 <a class="contact-row" href="https://www.linkedin.com/in/rayyan-amer-b36035437" rel="noopener noreferrer" target="_blank">
 <div class="contact-row-left">
 <span class="brand-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 0H5a5 5 0 0 0-5 5v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5M7.2 20H3.8V9h3.4zM5.5 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4M20.2 20h-3.4v-5.4c0-3.2-3.8-3-3.8 0V20H9.6V9H13v1.5c1.5-2.7 7.2-2.9 7.2 2.6z"/></svg></span>
@@ -241,6 +427,67 @@ Got a project idea, a question about game dev or hardware, or just want to say s
 </a>
 </li>
 </ul>
+</section>
+
+<section id="minecraft-server">
+<h2 class="section-title"><span class="title-sym">■</span> MINECRAFT SERVER</h2>
+<p class="intro-note">
+Live Java Edition server status for my private SMP. Polls automatically every 60 seconds with live icon, player count, and online roster.
+</p>
+
+<div class="mc-server-wrapper">
+  <div aria-label="Minecraft Server status card" class="mc-server-slot" role="region">
+    <div class="mc-server-icon-box">
+      <canvas aria-label="Emerald shield server icon" class="mc-server-icon" height="64" id="mc-server-icon-canvas" width="64"></canvas>
+    </div>
+
+    <div class="mc-server-body">
+      <div class="mc-server-name" id="mc-server-name">Minecraft Server</div>
+      <div class="mc-motd-line-1" id="mc-motd-line-1">
+        <span class="mc-gold">━━✦</span>
+        <span class="mc-yellow" id="mc-version-text">26.3</span>
+        <span class="mc-red">|</span>
+        <span class="mc-green" id="mc-mode-text">Survival SMP</span>
+        <span class="mc-red">|</span>
+        <span class="mc-aqua" id="mc-edition-text">Vanilla</span>
+        <span class="mc-yellow">✦</span>
+        <span class="mc-gold">━━</span>
+      </div>
+      <div class="mc-motd-line-2" id="mc-motd-line-2">
+        <span class="mc-gold">«</span>
+        <span class="mc-gold">Minecraft Server</span>
+        <span class="mc-red">❖</span>
+        <span class="mc-green">RYN's Private SMP</span>
+        <span class="mc-gold">»</span>
+      </div>
+    </div>
+
+    <div class="mc-server-meta">
+      <div class="mc-players-ping">
+        <span class="mc-player-count" id="mc-player-count">0/16</span>
+        <span aria-hidden="true" class="mc-ping-bars signal-good" id="mc-ping-bars">
+          <span class="mc-ping-bar active"></span>
+          <span class="mc-ping-bar active"></span>
+          <span class="mc-ping-bar active"></span>
+          <span class="mc-ping-bar active"></span>
+          <span class="mc-ping-bar active"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mc-action-bar">
+    <div class="mc-ip-group">
+      <span>Java IP:</span>
+      <code class="mc-ip-code" id="mc-ip-text">dismissed-af.tun.ply.gg</code>
+      <span id="mc-live-state">· Checking live status…</span>
+    </div>
+    <div class="mc-btn-group">
+      <button class="mc-mini-btn" id="mc-copy-ip-btn" type="button">Copy IP</button>
+      <button class="mc-mini-btn" id="mc-refresh-btn" type="button">Refresh</button>
+    </div>
+  </div>
+</div>
 </section>
 </main>
 
@@ -293,42 +540,430 @@ function tick() {
 updateClock();
 requestAnimationFrame(tick);
 
-    /* Fetch GoatCounter visitor total safely */
-    async function updateVisitorCount() {
-      const countElement = document.getElementById('visitor-count');
-      if (!countElement) return;
+/* Fetch GoatCounter visitor total safely */
+async function updateVisitorCount() {
+  const countElement = document.getElementById('visitor-count');
+  if (!countElement) return;
 
+  try {
+    const response = await fetch(
+      'https://rayyanamer.goatcounter.com/counter/TOTAL.json',
+      { cache: 'no-store' }
+    );
+
+    if (!response.ok) {
+      throw new Error('Visitor count unavailable');
+    }
+
+    const data = await response.json();
+
+    if (typeof data.count !== 'string' && typeof data.count !== 'number') {
+      throw new Error('Invalid visitor count');
+    }
+
+    const numericCount = Number(String(data.count).replace(/[^\d]/g, ''));
+
+    if (Number.isNaN(numericCount)) {
+      throw new Error('Invalid visitor count format');
+    }
+
+    countElement.textContent = numericCount.toLocaleString('en-US');
+  } catch (error) {
+    console.error('Could not load the GoatCounter total:', error);
+    countElement.textContent = '—';
+  }
+}
+
+updateVisitorCount();
+
+/* Render pixel-art emerald shield emblem matching the server slot icon */
+function renderDefaultServerIcon() {
+  const canvas = document.getElementById('mc-server-icon-canvas');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+
+  // 16x16 pixel matrix scaled 4x onto 64x64 canvas
+  const palette = {
+    '.': '#12161f',
+    'b': '#1f2633',
+    'g': '#128a2e',
+    'G': '#28d84a',
+    'l': '#7dff8b',
+    'y': '#d48806',
+    'Y': '#ffd43b',
+    'r': '#8f1d1d',
+    'R': '#d93829',
+    'c': '#1890ff',
+    'C': '#66ffff',
+    'w': '#e6ffff'
+  };
+
+  const grid = [
+    'bbbbbbbbbbbbbbbb',
+    'b.YYYYYYYYYYYY.b',
+    'bYGGGGGGGGGGGGYb',
+    'bYGGlGGGGGGGRGYb',
+    'bYGGRlGGGGGRRGYb',
+    'bYGGGRlGGGRRGGYb',
+    'bYGGGGRlRRGGGGYb',
+    'bYGGGGGRcCGGGGYb',
+    'bYGGGGCcCwCGGGYb',
+    'bYGGGGGRcCGGGGYb',
+    'bYGGGGRlRRGGGGYb',
+    'bYGGGRlGGGRRGGYb',
+    'bYGGRlGGGGGRRGYb',
+    'bYGGlGGGGGGGRGYb',
+    'bYGGGGGGGGGGGGYb',
+    'b.yyyyyyyyyyyy.b'
+  ];
+
+  const scale = 4;
+  for (let y = 0; y < grid.length; y++) {
+    for (let x = 0; x < grid[y].length; x++) {
+      const ch = grid[y][x];
+      ctx.fillStyle = palette[ch] || '#000000';
+      ctx.fillRect(x * scale, y * scale, scale, scale);
+    }
+  }
+}
+
+renderDefaultServerIcon();
+
+/* Update server icon canvas from live API data or endpoint icon, with shield fallback */
+function applyServerIconFromData(data) {
+  const canvas = document.getElementById('mc-server-icon-canvas');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+
+  const drawImageToCanvas = (img) => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  };
+
+  // Prefer base64 icon returned directly by mcsrvstat.us ("data:image/png;base64,...")
+  if (data && typeof data.icon === 'string' && data.icon.startsWith('data:image/')) {
+    const img = new Image();
+    img.onload = () => drawImageToCanvas(img);
+    img.onerror = () => renderDefaultServerIcon();
+    img.src = data.icon;
+    return;
+  }
+
+  // Fallback to mcsrvstat /icon/<server-ip> endpoint if available
+  const fallbackImg = new Image();
+  fallbackImg.crossOrigin = 'anonymous';
+  fallbackImg.onload = () => drawImageToCanvas(fallbackImg);
+  fallbackImg.onerror = () => renderDefaultServerIcon();
+  fallbackImg.src = `https://api.mcsrvstat.us/icon/${encodeURIComponent(MC_SERVER_IP)}?t=${Date.now()}`;
+}
+
+/* Live Minecraft Java Server Status Poller */
+const MC_SERVER_IP = 'dismissed-af.tun.ply.gg';
+const MC_POLL_INTERVAL_MS = 10000;
+
+function updatePingBars(barsEl, online, latencyMs) {
+  if (!barsEl) return;
+  const bars = barsEl.querySelectorAll('.mc-ping-bar');
+  let activeCount = 0;
+  let signalClass = 'signal-none';
+
+  if (online) {
+    if (typeof latencyMs === 'number' && latencyMs > 0) {
+      if (latencyMs < 120) {
+        activeCount = 5;
+        signalClass = 'signal-good';
+      } else if (latencyMs < 220) {
+        activeCount = 4;
+        signalClass = 'signal-good';
+      } else if (latencyMs < 350) {
+        activeCount = 3;
+        signalClass = 'signal-med';
+      } else {
+        activeCount = 2;
+        signalClass = 'signal-low';
+      }
+    } else {
+      activeCount = 5;
+      signalClass = 'signal-good';
+    }
+  }
+
+  barsEl.className = `mc-ping-bars ${signalClass}`;
+  bars.forEach((bar, idx) => {
+    bar.classList.toggle('active', idx < activeCount);
+  });
+}
+
+function setOfflineAppearance() {
+  const playerEl = document.getElementById('mc-player-count');
+  const barsEl = document.getElementById('mc-ping-bars');
+  const stateEl = document.getElementById('mc-live-state');
+
+  if (playerEl) {
+    playerEl.textContent = '0/16';
+    playerEl.classList.remove('is-online');
+  }
+  updatePingBars(barsEl, false, null);
+  if (stateEl) {
+    stateEl.textContent = '· Server Offline / Sleeping';
+  }
+}
+
+function normalizeServerStatusPayload(source, payload, rttMs) {
+  if (!payload || typeof payload !== 'object') return null;
+
+  if (source === 'mcsrvstat') {
+    const online = Boolean(payload.online);
+    const playersObj = payload.players && typeof payload.players === 'object' ? payload.players : {};
+    const onlinePlayers = typeof playersObj.online === 'number'
+      ? playersObj.online
+      : (Array.isArray(playersObj.list) ? playersObj.list.length : 0);
+    const maxPlayers = typeof playersObj.max === 'number' ? playersObj.max : 16;
+    const pingMs = payload.debug && typeof payload.debug.ping === 'number' && payload.debug.ping > 0
+      ? Math.round(payload.debug.ping)
+      : rttMs;
+    return {
+      online,
+      onlinePlayers,
+      maxPlayers,
+      version: payload.version || null,
+      pingMs,
+      icon: typeof payload.icon === 'string' ? payload.icon : null
+    };
+  }
+
+  if (source === 'mcstatus') {
+    const online = Boolean(payload.online);
+    const playersObj = payload.players && typeof payload.players === 'object' ? payload.players : {};
+    const onlinePlayers = typeof playersObj.online === 'number' ? playersObj.online : 0;
+    const maxPlayers = typeof playersObj.max === 'number' ? playersObj.max : 16;
+    const versionName = payload.version && typeof payload.version === 'object'
+      ? payload.version.name_clean || payload.version.name_raw || null
+      : null;
+    const pingMs = typeof payload.round_trip_latency === 'number' && payload.round_trip_latency > 0
+      ? Math.round(payload.round_trip_latency)
+      : rttMs;
+    return {
+      online,
+      onlinePlayers,
+      maxPlayers,
+      version: versionName,
+      pingMs,
+      icon: typeof payload.icon === 'string' ? payload.icon : null
+    };
+  }
+
+  return null;
+}
+
+async function queryEndpoint(url, parser) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 7500);
+  const startedAt = performance.now();
+
+  try {
+    const response = await fetch(url, {
+      cache: 'no-store',
+      signal: controller.signal
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const json = await response.json();
+    const rttMs = Math.round(performance.now() - startedAt);
+    const normalized = parser(json, rttMs);
+    if (!normalized || !normalized.online) {
+      throw new Error('Server offline in response');
+    }
+    return normalized;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+async function fetchMinecraftServerStatus() {
+  const playerEl = document.getElementById('mc-player-count');
+  const versionEl = document.getElementById('mc-version-text');
+  const barsEl = document.getElementById('mc-ping-bars');
+  const stateEl = document.getElementById('mc-live-state');
+
+  if (stateEl) {
+    stateEl.textContent = '· Syncing live players…';
+  }
+
+  const stamp = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+  const encodedIp = encodeURIComponent(MC_SERVER_IP);
+
+  const probes = [
+    queryEndpoint(
+      `https://api.mcsrvstat.us/3/${encodedIp}?_=${stamp}`,
+      (json, rtt) => normalizeServerStatusPayload('mcsrvstat', json, rtt)
+    ),
+    queryEndpoint(
+      `https://api.mcstatus.io/v2/status/java/${encodedIp}?_=${stamp}`,
+      (json, rtt) => normalizeServerStatusPayload('mcstatus', json, rtt)
+    )
+  ];
+
+  let liveData = null;
+  try {
+    liveData = await Promise.any(probes);
+  } catch {
+    liveData = null;
+  }
+
+  if (!liveData || !liveData.online) {
+    setOfflineAppearance();
+    return;
+  }
+
+  applyServerIconFromData({ icon: liveData.icon });
+
+  if (playerEl) {
+    playerEl.textContent = `${liveData.onlinePlayers}/${liveData.maxPlayers}`;
+    playerEl.classList.add('is-online');
+  }
+
+  if (versionEl && liveData.version) {
+    const match = String(liveData.version).match(/\d+\.\d+(?:\.\d+)?/);
+    versionEl.textContent = match ? match[0] : String(liveData.version);
+  }
+
+  updatePingBars(barsEl, true, liveData.pingMs);
+
+  const nowTime = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Karachi',
+    hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  }).format(new Date());
+
+  if (stateEl) {
+    stateEl.textContent = `· Online · ${liveData.onlinePlayers} active (${nowTime} PKT)`;
+  }
+}
+
+async function fetchMinecraftServerStatus() {
+  const playerEl = document.getElementById('mc-player-count');
+  const versionEl = document.getElementById('mc-version-text');
+  const barsEl = document.getElementById('mc-ping-bars');
+  const stateEl = document.getElementById('mc-live-state');
+
+  if (stateEl) {
+    stateEl.textContent = '· Querying server…';
+  }
+
+  try {
+    const response = await fetch(
+      `https://api.mcsrvstat.us/3/${encodeURIComponent(MC_SERVER_IP)}`,
+      { cache: 'no-store' }
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    const isOnline = Boolean(data && data.online);
+
+    if (!isOnline) {
+      setOfflineAppearance();
+      return;
+    }
+
+    applyServerIconFromData(data);
+
+    const onlinePlayers = data.players && typeof data.players.online === 'number'
+      ? data.players.online
+      : 0;
+    const maxPlayers = data.players && typeof data.players.max === 'number'
+      ? data.players.max
+      : 16;
+
+    if (playerEl) {
+      playerEl.textContent = `${onlinePlayers}/${maxPlayers}`;
+      playerEl.classList.add('is-online');
+    }
+
+    if (versionEl && data.version) {
+      const match = String(data.version).match(/\d+\.\d+(?:\.\d+)?/);
+      versionEl.textContent = match ? match[0] : String(data.version);
+    }
+
+    const pingMs = data.debug && typeof data.debug.ping === 'number'
+      ? Math.round(data.debug.ping)
+      : null;
+
+    updatePingBars(barsEl, true, pingMs);
+
+    const nowTime = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Karachi',
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    }).format(new Date());
+
+    if (stateEl) {
+      stateEl.textContent = `· Online (checked ${nowTime} PKT)`;
+    }
+  } catch (error) {
+    console.warn('Minecraft server status check failed:', error);
+    setOfflineAppearance();
+  }
+}
+
+/* Copy server IP to clipboard with fallback and no alert/confirm */
+const copyIpBtn = document.getElementById('mc-copy-ip-btn');
+if (copyIpBtn) {
+  copyIpBtn.addEventListener('click', async () => {
+    const prev = copyIpBtn.textContent;
+    let copied = false;
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(MC_SERVER_IP);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
       try {
-        const response = await fetch(
-          'https://rayyanamer.goatcounter.com/counter/TOTAL.json',
-          { cache: 'no-store' }
-        );
-
-        if (!response.ok) {
-          throw new Error('Visitor count unavailable');
-        }
-
-        const data = await response.json();
-
-        if (typeof data.count !== 'string' && typeof data.count !== 'number') {
-          throw new Error('Invalid visitor count');
-        }
-
-        const numericCount = Number(String(data.count).replace(/[^\d]/g, ''));
-
-        if (Number.isNaN(numericCount)) {
-          throw new Error('Invalid visitor count format');
-        }
-
-        countElement.textContent = numericCount.toLocaleString('en-US');
-      } catch (error) {
-        console.error('Could not load the GoatCounter total:', error);
-        countElement.textContent = '—';
+        const helper = document.createElement('textarea');
+        helper.value = MC_SERVER_IP;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(helper);
+      } catch {
+        copied = false;
       }
     }
 
-    updateVisitorCount();
+    copyIpBtn.textContent = copied ? 'Copied!' : MC_SERVER_IP;
+    setTimeout(() => {
+      copyIpBtn.textContent = prev;
+    }, 1800);
+  });
+}
 
+const refreshBtn = document.getElementById('mc-refresh-btn');
+if (refreshBtn) {
+  refreshBtn.addEventListener('click', () => {
+    fetchMinecraftServerStatus();
+  });
+}
+
+fetchMinecraftServerStatus();
+setInterval(fetchMinecraftServerStatus, MC_POLL_INTERVAL_MS);
 </script>
 </body>
 </html>
