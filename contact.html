@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,6 +83,13 @@ section{margin-bottom:3.5rem}
 .contact-label{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .contact-value{font-family:var(--font-mono);font-size:.9rem;font-weight:500;color:var(--text-heading);text-decoration:none;overflow-wrap:anywhere;transition:color .15s ease}
 .contact-row:hover .contact-value,.contact-row:focus-visible .contact-value{color:var(--accent-primary);text-decoration:underline;text-underline-offset:4px}
+
+/* Swapped styling for Socials & Platforms so platform name is prominent */
+#socials-list .contact-label{font-family:var(--font-mono);font-size:.9rem;font-weight:500;text-transform:none;letter-spacing:normal;color:var(--text-heading);transition:color .15s ease}
+#socials-list .contact-row:hover .contact-label,#socials-list .contact-row:focus-visible .contact-label{color:var(--accent-primary);text-decoration:underline;text-underline-offset:4px}
+#socials-list .contact-value{font-size:.68rem;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+#socials-list .contact-row:hover .contact-value,#socials-list .contact-row:focus-visible .contact-value{color:var(--muted);text-decoration:none}
+
 .contact-hint{font-size:.68rem;color:var(--subtle);white-space:nowrap}
 .contact-row:hover .contact-hint{color:var(--muted)}
 footer{margin-top:auto;padding-top:1.75rem;border-top:1px solid var(--border);font-size:.775rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem 1.5rem;letter-spacing:.03em}
@@ -190,12 +198,12 @@ Got a project idea, a question about game dev or hardware, or just want to say s
 
 <section>
 <h2 class="section-title"><span class="title-sym">■</span> SOCIALS &amp; PLATFORMS</h2>
-<ul class="contact-list">
+<ul class="contact-list" id="socials-list">
 <li>
 <a class="contact-row" href="https://github.com/rayyanamer" rel="noopener noreferrer" target="_blank">
 <div class="contact-row-left">
 <span class="brand-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8"/></svg></span>
-<div class="contact-info"><span class="contact-label">GitHub</span><span class="contact-value">github.com/rayyanamer</span></div>
+<div class="contact-info"><span class="contact-label">GitHub</span><span class="contact-value">@rayyanamer</span></div>
 </div>
 </a>
 </li>
@@ -205,7 +213,7 @@ Got a project idea, a question about game dev or hardware, or just want to say s
 <span class="brand-icon-wrap" aria-hidden="true">
 <img src="https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/itchdotio.svg" alt=""/>
 </span>
-<div class="contact-info"><span class="contact-label">itch.io</span><span class="contact-value">rayyanamer.itch.io</span></div>
+<div class="contact-info"><span class="contact-label">itch.io</span><span class="contact-value">@rayyanamer</span></div>
 </div>
 </a>
 </li>
@@ -213,7 +221,7 @@ Got a project idea, a question about game dev or hardware, or just want to say s
 <a class="contact-row" href="https://www.youtube.com/@RayyanAmerOG" rel="noopener noreferrer" target="_blank">
 <div class="contact-row-left">
 <span class="brand-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8M9.6 15.6V8.4L15.8 12z"/></svg></span>
-<div class="contact-info"><span class="contact-label">YouTube</span><span class="contact-value">youtube.com/@RayyanAmerOG</span></div>
+<div class="contact-info"><span class="contact-label">YouTube</span><span class="contact-value">@RayyanAmerOG</span></div>
 </div>
 </a>
 </li>
@@ -223,7 +231,7 @@ Got a project idea, a question about game dev or hardware, or just want to say s
 <span class="brand-icon-wrap" aria-hidden="true">
 <img src="https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/discord.svg" alt=""/>
 </span>
-<div class="contact-info"><span class="contact-label">Discord</span><span class="contact-value">discord.gg/6fmsxtZaNb</span></div>
+<div class="contact-info"><span class="contact-label">Discord</span><span class="contact-value">Rayyan Amer's Server</span></div>
 </div>
 </a>
 </li>
@@ -231,7 +239,7 @@ Got a project idea, a question about game dev or hardware, or just want to say s
 <a class="contact-row" href="https://www.instagram.com/_rayyanamer" rel="noopener noreferrer" target="_blank">
 <div class="contact-row-left">
 <span class="brand-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6m5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5"/></svg></span>
-<div class="contact-info"><span class="contact-label">Instagram</span><span class="contact-value">instagram.com/_rayyanamer</span></div>
+<div class="contact-info"><span class="contact-label">Instagram</span><span class="contact-value">@_rayyanamer</span></div>
 </div>
 </a>
 </li>
@@ -239,7 +247,7 @@ Got a project idea, a question about game dev or hardware, or just want to say s
 <a class="contact-row" href="https://x.com/_rayyanamer" rel="noopener noreferrer" target="_blank">
 <div class="contact-row-left">
 <span class="brand-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-<div class="contact-info"><span class="contact-label">X</span><span class="contact-value">x.com/_rayyanamer</span></div>
+<div class="contact-info"><span class="contact-label">X</span><span class="contact-value">@_rayyanamer</span></div>
 </div>
 </a>
 </li>
@@ -247,7 +255,15 @@ Got a project idea, a question about game dev or hardware, or just want to say s
 <a class="contact-row" href="https://www.linkedin.com/in/rayyan-amer-b36035437" rel="noopener noreferrer" target="_blank">
 <div class="contact-row-left">
 <span class="brand-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 0H5a5 5 0 0 0-5 5v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5M7.2 20H3.8V9h3.4zM5.5 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4M20.2 20h-3.4v-5.4c0-3.2-3.8-3-3.8 0V20H9.6V9H13v1.5c1.5-2.7 7.2-2.9 7.2 2.6z"/></svg></span>
-<div class="contact-info"><span class="contact-label">LinkedIn</span><span class="contact-value">linkedin.com/in/rayyan-amer-b36035437</span></div>
+<div class="contact-info"><span class="contact-label">LinkedIn</span><span class="contact-value">Rayyan Amer</span></div>
+</div>
+</a>
+</li>
+<li>
+<a class="contact-row" href="https://open.spotify.com/user/31m2mao2kaq6c667m7omo5ylbz3y?si=ARlsTZtKT5-9BLWc31iA-Q&amp;utm_source=copy-link&amp;sci=spotify%3Acard-config%3A379X7h8q0lwAS8OywLg6k7" rel="noopener noreferrer" target="_blank">
+<div class="contact-row-left">
+<span class="brand-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></span>
+<div class="contact-info"><span class="contact-label">Spotify</span><span class="contact-value">Rayyan Amer</span></div>
 </div>
 </a>
 </li>
